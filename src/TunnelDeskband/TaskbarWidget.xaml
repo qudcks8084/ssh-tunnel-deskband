@@ -1,0 +1,20 @@
+<Window x:Class="TunnelDeskband.TaskbarWidget"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xml:lang="ko-KR"
+        Title="SSH 터널 작업 표시줄 위젯"
+        Width="220" Height="40"
+        WindowStyle="None" ResizeMode="NoResize"
+        AllowsTransparency="True" Background="Transparent"
+        ShowActivated="False" ShowInTaskbar="False"
+        UseLayoutRounding="True">
+    <Grid>
+        <Button Margin="4,3" Padding="6,0"
+                Click="OpenDashboard_Click"
+                AutomationProperties.Name="SSH 터널 관리자 열기"
+                AutomationProperties.HelpText="{Binding Summary}"
+                ToolTip="SSH 터널 관리자 열기">
+            <TextBlock Text="{Binding Summary}" TextTrimming="CharacterEllipsis" />
+        </Button>
+    </Grid>
+</Window>

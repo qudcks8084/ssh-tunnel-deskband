@@ -1,0 +1,6 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/TunnelDeskband.Core/TunnelDeskband.Core.csproj" />
+    <Project Path="src/TunnelDeskband/TunnelDeskband.csproj" />
+  </Folder>
+</Solution>

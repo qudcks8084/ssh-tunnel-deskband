@@ -1,0 +1,78 @@
+<Window x:Class="TunnelDeskband.DashboardWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xml:lang="ko-KR" Title="SSH 터널 관리자"
+        Width="900" Height="600" MinWidth="600" MinHeight="480"
+        WindowStartupLocation="CenterScreen" UseLayoutRounding="True">
+    <Grid Margin="20">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+        </Grid.RowDefinitions>
+
+        <DockPanel LastChildFill="True" Margin="0,0,0,12">
+            <Button DockPanel.Dock="Right" Content="별칭 새로 고침(_R)"
+                    Command="{Binding ReloadCommand}" Padding="12,5" />
+            <TextBlock Text="{Binding Summary}" FontSize="22" FontWeight="SemiBold"
+                       VerticalAlignment="Center" Margin="0,0,12,0" />
+        </DockPanel>
+
+        <ScrollViewer Grid.Row="1" MaxHeight="64" Margin="0,0,0,8"
+                      VerticalScrollBarVisibility="Auto">
+            <TextBlock Text="{Binding CatalogStatus}" TextWrapping="Wrap" />
+        </ScrollViewer>
+
+        <DataGrid Grid.Row="2" ItemsSource="{Binding Profiles}"
+                  SelectedItem="{Binding SelectedProfile, Mode=TwoWay}"
+                  AutoGenerateColumns="False" IsReadOnly="True" SelectionMode="Single"
+                  SelectionUnit="FullRow" HeadersVisibility="Column" CanUserAddRows="False"
+                  AutomationProperties.Name="SSH 별칭 목록">
+            <DataGrid.Resources>
+                <Style TargetType="TextBlock">
+                    <Setter Property="Margin" Value="6,3" />
+                    <Setter Property="MaxHeight" Value="48" />
+                    <Setter Property="TextTrimming" Value="CharacterEllipsis" />
+                </Style>
+            </DataGrid.Resources>
+            <DataGrid.Columns>
+                <DataGridTextColumn Header="별칭" Binding="{Binding Alias}" Width="*" MinWidth="85" />
+                <DataGridTextColumn Header="대상" Binding="{Binding Target}" Width="1.5*" MinWidth="110" />
+                <DataGridTextColumn Header="포트 포워딩" Binding="{Binding Forwards}" Width="1.5*" MinWidth="125" />
+                <DataGridTextColumn Header="상태" Binding="{Binding Status}" Width="*" MinWidth="90" />
+                <DataGridTextColumn Header="상세" Binding="{Binding Detail}" Width="1.5*" MinWidth="90" />
+            </DataGrid.Columns>
+        </DataGrid>
+
+        <GroupBox Grid.Row="3" Header="선택한 별칭의 포트 포워딩 및 상세 정보" Margin="0,10,0,10">
+            <TextBox IsReadOnly="True" TextWrapping="Wrap" MaxHeight="100" MinHeight="50"
+                     VerticalScrollBarVisibility="Auto" Margin="6" BorderThickness="0"
+                     AutomationProperties.Name="선택한 별칭의 포트 포워딩 및 상세 정보">
+                <TextBox.Text>
+                    <MultiBinding Mode="OneWay" StringFormat="{}{0}&#x0a;{1}">
+                        <Binding Path="SelectedProfile.Forwards" FallbackValue="" />
+                        <Binding Path="SelectedProfile.Detail" FallbackValue="" TargetNullValue="" />
+                    </MultiBinding>
+                </TextBox.Text>
+            </TextBox>
+        </GroupBox>
+
+        <Grid Grid.Row="4">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="Auto" />
+            </Grid.ColumnDefinitions>
+            <TextBlock x:Name="TaskbarStatusText" Text="작업 표시줄 위젯을 연결하는 중입니다."
+                       Margin="0,0,12,0" TextWrapping="Wrap" VerticalAlignment="Center"
+                       AutomationProperties.LiveSetting="Polite" />
+            <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center">
+                <Button Content="연결(_C)" Command="{Binding ConnectCommand}" Padding="12,5" Margin="0,0,8,0" />
+                <Button Content="연결 해제(_D)" Command="{Binding DisconnectCommand}" Padding="12,5" Margin="0,0,16,0" />
+                <Button Content="앱 종료(_X)" Click="Exit_Click" Padding="12,5"
+                        ToolTip="이 앱에서 연결한 SSH 터널을 모두 종료합니다." />
+            </StackPanel>
+        </Grid>
+    </Grid>
+</Window>

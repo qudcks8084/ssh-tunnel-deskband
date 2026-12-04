@@ -1,0 +1,11 @@
+bin/
+obj/
+.vs/
+artifacts/
+*.user
+*.suo
+.DS_Store
+Thumbs.db
+
+.ssh/
+.env
